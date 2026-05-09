@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CareerPath India — Career Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Noto+Serif+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #f4f3ff;
+  --surface: rgba(255,255,255,0.72);
+  --surface2: rgba(255,255,255,0.45);
+  --border: rgba(120,100,255,0.18);
+  --accent: #5b3ef5;
+  --accent2: #ff6b2b;
+  --accent3: #00c9a7;
+  --text: #12103a;
+  --text2: #5a5780;
+  --text3: #9994c2;
+  --gold: #f5a623;
+  --saffron: #ff9933;
+  --navy: #0a2463;
+  --radius: 20px;
+  --shadow: 0 8px 40px rgba(91,62,245,0.10);
+  --shadow2: 0 2px 16px rgba(91,62,245,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sora',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* BG MESH */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 10%, rgba(175,150,255,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(255,153,51,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 70% 20%, rgba(91,62,245,0.08) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+  background:rgba(244,243,255,0.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 20px rgba(91,62,245,0.06);
+}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;
+  font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none;
+}
+.nav-logo{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--saffron));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1rem;font-weight:800;
+}
+.nav-flag{
+  display:flex;gap:2px;align-items:center;margin-left:4px;
+}
+.nav-flag span{display:block;width:18px;height:8px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  padding:8px 16px;border-radius:10px;
+  font-size:0.82rem;font-weight:500;color:var(--text2);
+  text-decoration:none;transition:all .2s;
+}
+.nav-links a:hover{background:rgba(91,62,245,0.08);color:var(--accent)}
+.nav-cta{
+  padding:10px 22px;border-radius:12px;
+  background:var(--accent);color:#fff;
+  font-size:0.84rem;font-weight:600;
+  text-decoration:none;transition:all .2s;
+  box-shadow:0 4px 16px rgba(91,62,245,0.3);
+}
+.nav-cta:hover{background:#4a2ed4;transform:translateY(-1px)}
+.nav-toggle{display:none;cursor:pointer;background:none;border:none;padding:6px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;transition:.3s}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  padding:90px 24px 70px;
+  max-width:900px;margin:0 auto;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;border-radius:50px;
+  background:rgba(91,62,245,0.09);
+  border:1px solid rgba(91,62,245,0.2);
+  font-size:0.74rem;font-weight:600;letter-spacing:.06em;
+  color:var(--accent);text-transform:uppercase;
+  margin-bottom:28px;animation:fadeUp .6s ease both;
+}
+.hero-badge::before{content:'🇮🇳';font-size:1rem}
+.hero h1{
+  font-family:'Noto Serif Display',serif;
+  font-size:clamp(2.6rem,7vw,5rem);
+  font-weight:700;line-height:1.1;
+  color:var(--text);
+  margin-bottom:22px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--accent),var(--saffron));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  font-size:clamp(1rem,2.2vw,1.2rem);
+  color:var(--text2);line-height:1.7;
+  max-width:620px;margin:0 auto 36px;
+  animation:fadeUp .7s ease .2s both;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .7s ease .3s both;
+}
+.btn-primary{
+  padding:14px 30px;border-radius:14px;
+  background:var(--accent);color:#fff;
+  font-size:0.95rem;font-weight:600;
+  text-decoration:none;cursor:pointer;border:none;
+  box-shadow:0 6px 24px rgba(91,62,245,0.32);
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:#4a2ed4;transform:translateY(-2px);box-shadow:0 10px 30px rgba(91,62,245,0.4)}
+.btn-secondary{
+  padding:14px 30px;border-radius:14px;
+  background:var(--surface);color:var(--text);
+  font-size:0.95rem;font-weight:600;
+  text-decoration:none;cursor:pointer;border:none;
+  border:1px solid var(--border);
+  backdrop-filter:blur(8px);
+  transition:all .2s;
+}
+.btn-secondary:hover{background:#fff;border-color:rgba(91,62,245,0.3)}
+
+/* STATS STRIP */
+.stats-strip{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;gap:0;
+  max-width:860px;margin:0 auto 80px;
+  background:var(--surface);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  animation:fadeUp .7s ease .4s both;
+}
+.stat-item{
+  flex:1;padding:28px 20px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-size:1.8rem;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--saffron));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;margin-bottom:6px;
+}
+.stat-label{font-size:0.76rem;color:var(--text3);font-weight:500;line-height:1.4}
+
+/* SECTION COMMON */
+section{position:relative;z-index:1}
+.section-inner{max-width:1160px;margin:0 auto;padding:0 24px}
+.section-tag{
+  display:inline-block;
+  padding:5px 14px;border-radius:50px;
+  background:rgba(91,62,245,0.09);
+  font-size:0.72rem;font-weight:700;letter-spacing:.08em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:14px;
+}
+.section-title{
+  font-family:'Noto Serif Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700;line-height:1.2;
+  color:var(--text);margin-bottom:14px;
+}
+.section-sub{
+  font-size:1rem;color:var(--text2);
+  max-width:560px;line-height:1.7;
+}
+
+/* SECTORS SECTION */
+.sectors{padding:80px 0}
+.sectors-header{margin-bottom:44px}
+.sectors-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:20px;
+}
+.sector-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  backdrop-filter:blur(12px);
+  transition:all .25s;
+  cursor:pointer;
+  text-decoration:none;color:inherit;
+  display:block;
+}
+.sector-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 48px rgba(91,62,245,0.14);
+  border-color:rgba(91,62,245,0.3);
+  background:#fff;
+}
+.sector-icon{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:18px;
+}
+.sector-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.sector-card p{font-size:0.83rem;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.sector-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  padding:4px 10px;border-radius:6px;
+  font-size:0.7rem;font-weight:600;
+  background:rgba(91,62,245,0.08);color:var(--accent);
+}
+.arrow-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.82rem;font-weight:600;color:var(--accent);
+  margin-top:16px;
+}
+
+/* PAY SECTION */
+.pay-section{padding:80px 0;background:rgba(255,255,255,0.4)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px}
+.pay-table-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow2);
+}
+.pay-table-head{
+  padding:20px 24px;
+  background:linear-gradient(135deg,var(--accent),#7c5af5);
+  color:#fff;
+}
+.pay-table-head h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.pay-table-head p{font-size:0.78rem;opacity:.82}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 20px;text-align:left;font-size:0.82rem;border-bottom:1px solid var(--border)}
+th{font-weight:600;color:var(--text2);background:rgba(91,62,245,0.04)}
+td{color:var(--text)}
+tr:last-child td{border-bottom:none}
+.badge-green{
+  display:inline-block;padding:3px 9px;border-radius:6px;
+  background:rgba(0,201,167,0.12);color:#00a388;
+  font-size:0.72rem;font-weight:700;
+}
+.badge-orange{
+  display:inline-block;padding:3px 9px;border-radius:6px;
+  background:rgba(245,166,35,0.12);color:#c87d00;
+  font-size:0.72rem;font-weight:700;
+}
+
+/* COMPARISON TOOL */
+.compare-section{padding:80px 0}
+.compare-wrapper{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:36px;
+  backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);
+  margin-top:44px;
+}
+.compare-selectors{display:flex;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+.compare-select-wrap{flex:1;min-width:200px}
+.compare-select-wrap label{
+  display:block;font-size:0.75rem;font-weight:600;
+  color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;
+}
+.compare-select-wrap select{
+  width:100%;padding:12px 16px;border-radius:12px;
+  border:1px solid var(--border);
+  background:#fff;color:var(--text);
+  font-family:'Sora',sans-serif;font-size:0.88rem;
+  cursor:pointer;outline:none;
+  transition:border-color .2s;
+}
+.compare-select-wrap select:focus{border-color:var(--accent)}
+.compare-btn{
+  align-self:flex-end;padding:12px 28px;border-radius:12px;
+  background:var(--accent);color:#fff;
+  border:none;font-family:'Sora',sans-serif;
+  font-size:0.88rem;font-weight:600;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(91,62,245,0.3);
+}
+.compare-btn:hover{background:#4a2ed4;transform:translateY(-1px)}
+.compare-table-wrap{overflow-x:auto}
+.compare-table{width:100%;border-collapse:collapse;min-width:580px}
+.compare-table th{
+  padding:14px 18px;text-align:center;font-size:0.8rem;
+  font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--accent),#7c5af5);
+}
+.compare-table th:first-child{background:rgba(91,62,245,0.06);color:var(--text2);text-align:left}
+.compare-table td{
+  padding:14px 18px;text-align:center;
+  font-size:0.84rem;border-bottom:1px solid var(--border);color:var(--text);
+}
+.compare-table td:first-child{text-align:left;font-weight:600;color:var(--text2);font-size:0.78rem}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:hover td{background:rgba(91,62,245,0.03)}
+.star-row{letter-spacing:2px;color:var(--gold)}
+.bar-cell{display:flex;align-items:center;gap:8px;justify-content:center}
+.bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--saffron));min-width:4px}
+
+/* ROADMAP */
+.roadmap-section{padding:80px 0;background:rgba(255,255,255,0.4)}
+.roadmap-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.roadmap-tab{
+  padding:9px 20px;border-radius:10px;font-size:0.82rem;font-weight:600;
+  background:rgba(91,62,245,0.07);color:var(--text2);cursor:pointer;
+  border:1px solid transparent;transition:all .2s;
+}
+.roadmap-tab.active,.roadmap-tab:hover{
+  background:var(--accent);color:#fff;
+  box-shadow:0 4px 14px rgba(91,62,245,0.25);
+}
+.roadmap-timeline{
+  position:relative;
+  padding-left:32px;
+  border-left:2px solid var(--border);
+  margin-top:10px;
+}
+.roadmap-step{
+  position:relative;margin-bottom:32px;
+}
+.roadmap-step::before{
+  content:'';
+  position:absolute;left:-41px;top:5px;
+  width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--saffron));
+  border:3px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(91,62,245,0.2);
+}
+.roadmap-step-inner{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:20px 24px;
+  backdrop-filter:blur(8px);
+  transition:box-shadow .2s;
+}
+.roadmap-step-inner:hover{box-shadow:0 8px 24px rgba(91,62,245,0.1)}
+.roadmap-step h4{font-size:0.95rem;font-weight:700;margin-bottom:6px}
+.roadmap-step p{font-size:0.82rem;color:var(--text2);line-height:1.6}
+.roadmap-step .time-badge{
+  display:inline-block;padding:3px 10px;border-radius:6px;
+  background:rgba(91,62,245,0.09);color:var(--accent);
+  font-size:0.72rem;font-weight:700;margin-bottom:10px;
+}
+
+/* RESOURCES */
+.resources-section{padding:80px 0}
+.resources-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:18px;margin-top:44px;
+}
+.resource-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;transition:all .25s;
+  backdrop-filter:blur(12px);
+}
+.resource-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);background:#fff}
+.resource-platform{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+}
+.platform-name{font-size:0.78rem;font-weight:700;color:var(--text2)}
+.free-badge{
+  padding:3px 9px;border-radius:6px;
+  font-size:0.68rem;font-weight:700;
+  background:rgba(0,201,167,0.12);color:#00a388;
+}
+.paid-badge{
+  padding:3px 9px;border-radius:6px;
+  font-size:0.68rem;font-weight:700;
+  background:rgba(245,166,35,0.12);color:#c87d00;
+}
+.resource-card h4{font-size:0.92rem;font-weight:700;margin-bottom:8px;line-height:1.4}
+.resource-card p{font-size:0.79rem;color:var(--text2);margin-bottom:14px;line-height:1.5}
+.resource-meta{display:flex;gap:10px;font-size:0.72rem;color:var(--text3)}
+.resource-meta span{display:flex;align-items:center;gap:4px}
+.resource-link{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:9px;
+  background:rgba(91,62,245,0.08);color:var(--accent);
+  font-size:0.78rem;font-weight:600;
+  text-decoration:none;margin-top:14px;transition:all .2s;
+}
+.resource-link:hover{background:var(--accent);color:#fff}
+
+/* SEARCH SECTION */
+.search-section{
+  padding:80px 0;
+  background:linear-gradient(135deg,var(--accent) 0%,#7c3af5 40%,var(--navy) 100%);
+  position:relative;overflow:hidden;
+}
+.search-section::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.search-section .section-inner{position:relative}
+.search-section .section-tag{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.search-section .section-title{color:#fff}
+.search-section .section-sub{color:rgba(255,255,255,0.75)}
+.search-box{
+  display:flex;gap:12px;margin:32px 0 28px;max-width:660px;
+  flex-wrap:wrap;
+}
+.search-input-wrap{
+  flex:1;min-width:280px;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:14px;padding:0 18px;
+  backdrop-filter:blur(12px);
+}
+.search-input-wrap input{
+  flex:1;background:none;border:none;outline:none;
+  color:#fff;font-family:'Sora',sans-serif;
+  font-size:0.95rem;padding:16px 0;
+}
+.search-input-wrap input::placeholder{color:rgba(255,255,255,0.55)}
+.search-submit{
+  padding:16px 28px;border-radius:14px;
+  background:#fff;color:var(--accent);
+  border:none;font-family:'Sora',sans-serif;
+  font-size:0.92rem;font-weight:700;cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,0.15);
+}
+.search-submit:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,0.2)}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.filter-chip{
+  padding:7px 16px;border-radius:50px;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:500;
+  cursor:pointer;transition:all .2s;
+}
+.filter-chip:hover,.filter-chip.active{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.5);color:#fff}
+
+/* UPDATES SECTION */
+.updates-section{padding:80px 0}
+.updates-grid{
+  display:grid;grid-template-columns:2fr 1fr;gap:24px;
+  margin-top:44px;
+}
+.update-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+  backdrop-filter:blur(12px);
+}
+.update-card-header{
+  padding:18px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.update-card-header h3{font-size:0.95rem;font-weight:700}
+.live-dot{
+  display:flex;align-items:center;gap:6px;
+  font-size:0.72rem;font-weight:700;color:#e53;
+}
+.live-dot::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:#e53;animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.update-item{
+  padding:16px 24px;border-bottom:1px solid var(--border);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.update-item:last-child{border-bottom:none}
+.update-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.update-item h4{font-size:0.85rem;font-weight:600;margin-bottom:4px;line-height:1.4}
+.update-item p{font-size:0.76rem;color:var(--text2)}
+.update-item .date{font-size:0.7rem;color:var(--text3);margin-top:6px}
+.exam-calendar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.exam-item{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;
+}
+.exam-item:last-child{border-bottom:none}
+.exam-date{
+  width:46px;text-align:center;flex-shrink:0;
+}
+.exam-date .day{font-size:1.3rem;font-weight:800;line-height:1;color:var(--accent)}
+.exam-date .month{font-size:0.65rem;font-weight:600;color:var(--text3);text-transform:uppercase}
+.exam-name{font-size:0.83rem;font-weight:600}
+.exam-org{font-size:0.73rem;color:var(--text2);margin-top:2px}
+
+/* VISION SECTION */
+.vision-section{
+  padding:100px 24px;
+  text-align:center;
+  background:linear-gradient(180deg,rgba(91,62,245,0.04) 0%,rgba(255,153,51,0.04) 100%);
+}
+.vision-quote{
+  font-family:'Noto Serif Display',serif;
+  font-size:clamp(1.3rem,3vw,2rem);
+  font-style:italic;line-height:1.6;
+  color:var(--text);max-width:760px;margin:0 auto 24px;
+}
+.vision-quote strong{
+  background:linear-gradient(135deg,var(--accent),var(--saffron));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-style:normal;
+}
+
+/* FOOTER */
+footer{
+  background:var(--navy);color:rgba(255,255,255,0.7);
+  padding:60px 24px 32px;
+}
+.footer-inner{max-width:1160px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.footer-brand p{font-size:0.82rem;line-height:1.7;max-width:280px}
+.footer-col h4{color:#fff;font-size:0.85rem;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{color:rgba(255,255,255,0.55);font-size:0.82rem;text-decoration:none;transition:color .2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:24px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:gap;gap:12px;
+  font-size:0.78rem;
+}
+.footer-flag{display:flex;align-items:center;gap:8px;color:#fff}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .pay-grid,.updates-grid,.footer-top{grid-template-columns:1fr}
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+}
+@media(max-width:600px){
+  .stats-strip{flex-direction:column}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-item:last-child{border-bottom:none}
+  .hero{padding:60px 16px 50px}
+  .compare-selectors{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">🇮🇳</div>
+    CareerPath India
+  </a>
+  <div class="nav-links">
+    <a href="#sectors">Sectors</a>
+    <a href="#pay">Pay Scales</a>
+    <a href="#compare">Compare</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#resources">Resources</a>
+    <a href="#updates">Updates</a>
+  </div>
+  <a href="#search" class="nav-cta">Explore Careers →</a>
+  <button class="nav-toggle" onclick="this.closest('nav').querySelector('.nav-links').style.display='flex'" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">India's #1 Career Intelligence Platform</div>
+  <h1>Your Future,<br><em>Mapped & Clear.</em></h1>
+  <p>Explore every career path in India — Government, Private, Defence, PSU & more — with complete salary data, qualifications, exam guides, and step-by-step roadmaps.</p>
+  <div class="hero-btns">
+    <a href="#sectors" class="btn-primary">🔍 Explore All Careers</a>
+    <a href="#compare" class="btn-secondary">⚖️ Compare Jobs</a>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="section-inner">
+  <div class="stats-strip reveal">
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Career Paths<br>Covered</div></div>
+    <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Job Sectors<br>Indexed</div></div>
+    <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Free Learning<br>Resources</div></div>
+    <div class="stat-item"><div class="stat-num">₹1L+</div><div class="stat-label">Salary Data<br>Points</div></div>
+    <div class="stat-item"><div class="stat-num">28</div><div class="stat-label">States &<br>UTs Covered</div></div>
+  </div>
+</div>
+
+<!-- SECTORS -->
+<section class="sectors" id="sectors">
+  <div class="section-inner">
+    <div class="sectors-header reveal">
+      <div class="section-tag">All Sectors</div>
+      <h2 class="section-title">Every Job Type,<br>One Platform</h2>
+      <p class="section-sub">From UPSC to unicorn startups — explore every corner of India's employment landscape.</p>
+    </div>
+    <div class="sectors-grid">
+      <a class="sector-card reveal" href="#">
+        <div class="sector-icon" style="background:rgba(91,62,245,0.1)">🏛️</div>
+        <h3>Government Jobs</h3>
+        <p>Central & State Govt, Railways, Banking, UPSC, SSC, PSUs — India's most secure career paths with pension and job security.</p>
+        <div class="sector-tags"><span class="tag">UPSC</span><span class="tag">SSC</span><span class="tag">IBPS</span><span class="tag">Railways</span></div>
+        <div class="arrow-link">Explore 200+ Govt Careers →</div>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <div class="sector-icon" style="background:rgba(255,107,43,0.1)">💼</div>
+        <h3>Private Sector</h3>
+        <p>IT giants, startups, finance, healthcare, media — high-growth roles with competitive salaries and global exposure.</p>
+        <div class="sector-tags"><span class="tag">IT</span><span class="tag">Finance</span><span class="tag">Healthcare</span><span class="tag">Startup</span></div>
+        <div class="arrow-link">Explore 150+ Private Careers →</div>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <div class="sector-icon" style="background:rgba(0,201,167,0.1)">⚔️</div>
+        <h3>Defence & Paramilitary</h3>
+        <p>Indian Army, Navy, Air Force, CRPF, BSF, CISF — serve the nation with honour, rank, and structured career growth.</p>
+        <div class="sector-tags"><span class="tag">Army</span><span class="tag">Navy</span><span class="tag">Air Force</span><span class="tag">NDA</span></div>
+        <div class="arrow-link">Explore Defence Careers →</div>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <div class="sector-icon" style="background:rgba(245,166,35,0.1)">🏭</div>
+        <h3>PSU / Public Sector</h3>
+        <p>ONGC, BHEL, NTPC, SAIL, GAIL — prestigious public enterprises offering GATE-based recruitment and excellent perks.</p>
+        <div class="sector-tags"><span class="tag">GATE</span><span class="tag">ONGC</span><span class="tag">BHEL</span><span class="tag">NTPC</span></div>
+        <div class="arrow-link">Explore PSU Careers →</div>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <div class="sector-icon" style="background:rgba(255,51,102,0.1)">🌾</div>
+        <h3>Cooperative Sector</h3>
+        <p>NABARD, District Co-ops, Dairy, Agriculture — rural-focused careers with social impact and government backing.</p>
+        <div class="sector-tags"><span class="tag">NABARD</span><span class="tag">Agriculture</span><span class="tag">Dairy</span></div>
+        <div class="arrow-link">Explore Co-op Careers →</div>
+      </a>
+      <a class="sector-card reveal" href="#">
+        <div class="sector-icon" style="background:rgba(91,62,245,0.08)">🚀</div>
+        <h3>Self-Employment & Startups</h3>
+        <p>Mudra Yojana, Startup India, MSME schemes — build your own venture with government support and funding guidance.</p>
+        <div class="sector-tags"><span class="tag">Mudra</span><span class="tag">Startup India</span><span class="tag">MSME</span></div>
+        <div class="arrow-link">Explore Entrepreneurship →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PAY SCALES -->
+<section class="pay-section" id="pay">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Pay & Packages</div>
+      <h2 class="section-title">Know What You'll Earn —<br>Before You Apply</h2>
+      <p class="section-sub">From 7th Pay Commission matrices to private CTC breakdowns — complete salary transparency for every level.</p>
+    </div>
+    <div class="pay-grid reveal">
+      <div class="pay-table-card">
+        <div class="pay-table-head">
+          <h3>7th Pay Commission Matrix (Central Govt)</h3>
+          <p>Gross in-hand after HRA + DA + TA (Metro city estimate)</p>
+        </div>
+        <table>
+          <thead><tr><th>Pay Level</th><th>Basic Pay</th><th>Gross In-Hand</th><th>Post Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Level 1</td><td>₹18,000</td><td>~₹26,000</td><td>MTS, Peon</td></tr>
+            <tr><td>Level 4</td><td>₹25,500</td><td>~₹37,000</td><td>LDC, Clerk</td></tr>
+            <tr><td>Level 6</td><td>₹35,400</td><td>~₹52,000</td><td>SSC CGL, Tax Asst.</td></tr>
+            <tr><td>Level 7</td><td>₹44,900</td><td>~₹66,000</td><td>Sub-Inspector, Asst.</td></tr>
+            <tr><td>Level 10</td><td>₹56,100</td><td>~₹85,000</td><td>IAS/IPS Entry</td></tr>
+            <tr><td>Level 14</td><td>₹1,44,200</td><td>~₹2,10,000</td><td>Secretary Grade</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pay-table-card">
+        <div class="pay-table-head" style="background:linear-gradient(135deg,var(--accent2),#ff9933)">
+          <h3>Private Sector CTC Ranges</h3>
+          <p>Annual CTC by sector and experience (India average)</p>
+        </div>
+        <table>
+          <thead><tr><th>Sector</th><th>Fresher CTC</th><th>5 Yrs Exp</th><th>10+ Yrs</th></tr></thead>
+          <tbody>
+            <tr><td>IT / Software</td><td>₹3.5–8L</td><td>₹12–25L</td><td>₹30–80L+</td></tr>
+            <tr><td>Banking (Pvt)</td><td>₹3–5L</td><td>₹8–18L</td><td>₹20–50L</td></tr>
+            <tr><td>Healthcare</td><td>₹2.5–6L</td><td>₹8–20L</td><td>₹25–60L</td></tr>
+            <tr><td>Finance / CA</td><td>₹5–10L</td><td>₹15–35L</td><td>₹40L–1Cr+</td></tr>
+            <tr><td>Media / Journalism</td><td>₹2–4L</td><td>₹6–14L</td><td>₹15–35L</td></tr>
+            <tr><td>Consulting / MBA</td><td>₹8–18L</td><td>₹20–50L</td><td>₹60L–2Cr+</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TOOL -->
+<section class="compare-section" id="compare">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Job Comparison Tool</div>
+      <h2 class="section-title">Compare Any Two Jobs<br>Side-by-Side</h2>
+      <p class="section-sub">Select careers and instantly see how they stack up across salary, security, growth, and more.</p>
+    </div>
+    <div class="compare-wrapper reveal">
+      <div class="compare-selectors">
+        <div class="compare-select-wrap">
+          <label>Career 1</label>
+          <select id="job1">
+            <option value="ias">IAS Officer (UPSC)</option>
+            <option value="ssc">SSC CGL (Inspector)</option>
+            <option value="ibps">Bank PO (IBPS)</option>
+            <option value="it">Software Engineer (IT)</option>
+            <option value="army">Indian Army Officer</option>
+            <option value="doctor">MBBS Doctor</option>
+            <option value="ca">Chartered Accountant</option>
+          </select>
+        </div>
+        <div class="compare-select-wrap">
+          <label>Career 2</label>
+          <select id="job2">
+            <option value="it">Software Engineer (IT)</option>
+            <option value="ias">IAS Officer (UPSC)</option>
+            <option value="ssc">SSC CGL (Inspector)</option>
+            <option value="ibps">Bank PO (IBPS)</option>
+            <option value="army">Indian Army Officer</option>
+            <option value="doctor">MBBS Doctor</option>
+            <option value="ca">Chartered Accountant</option>
+          </select>
+        </div>
+        <button class="compare-btn" onclick="runComparison()">⚖️ Compare Now</button>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="compareTable">
+          <thead>
+            <tr>
+              <th>Criteria</th>
+              <th id="h1">IAS Officer</th>
+              <th id="h2">Software Engineer</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr><td>Starting Salary</td><td>₹56,100/mo</td><td>₹3.5–8L/yr</td></tr>
+            <tr><td>10 Yr Potential</td><td>₹1–1.5L/mo</td><td>₹25–60L/yr</td></tr>
+            <tr><td>Job Security</td><td><span class="badge-green">Very High</span></td><td><span class="badge-orange">Moderate</span></td></tr>
+            <tr><td>Work-Life Balance</td><td class="star-row">★★☆☆☆</td><td class="star-row">★★★☆☆</td></tr>
+            <tr><td>Growth Potential</td><td class="star-row">★★★★☆</td><td class="star-row">★★★★★</td></tr>
+            <tr><td>Exam Difficulty</td><td><span class="badge-orange">Extremely Hard</span></td><td><span class="badge-green">Moderate</span></td></tr>
+            <tr><td>Qualification</td><td>Any Graduate</td><td>B.Tech / BCA</td></tr>
+            <tr><td>Pension</td><td><span class="badge-green">NPS ✓</span></td><td><span class="badge-orange">EPF Only</span></td></tr>
+            <tr>
+              <td>Salary Growth (bar)</td>
+              <td><div class="bar-cell"><div class="bar" style="width:60%"></div>60%</div></td>
+              <td><div class="bar-cell"><div class="bar" style="width:90%"></div>90%</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap-section" id="roadmap">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Career Roadmaps</div>
+      <h2 class="section-title">Step-by-Step Paths to<br>Your Dream Career</h2>
+      <p class="section-sub">Visual timelines for India's most popular career paths — from Class 10 to your first job.</p>
+    </div>
+    <div class="roadmap-tabs">
+      <button class="roadmap-tab active" onclick="showRoadmap('ias',this)">IAS / UPSC</button>
+      <button class="roadmap-tab" onclick="showRoadmap('it',this)">Software Engineer</button>
+      <button class="roadmap-tab" onclick="showRoadmap('doctor',this)">MBBS Doctor</button>
+      <button class="roadmap-tab" onclick="showRoadmap('army',this)">Army Officer</button>
+      <button class="roadmap-tab" onclick="showRoadmap('bank',this)">Bank PO</button>
+    </div>
+    <div class="roadmap-timeline reveal" id="roadmapTimeline">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section" id="resources">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Learning Resources</div>
+      <h2 class="section-title">Free & Paid Courses,<br>Curated for You</h2>
+      <p class="section-sub">Government platforms, top EdTech, and verified YouTube channels — all in one place.</p>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-card reveal">
+        <div class="resource-platform"><span class="platform-name">SWAYAM</span><span class="free-badge">FREE</span></div>
+        <h4>NPTEL Engineering Courses</h4>
+        <p>IIT & IISc faculty-led courses for GATE preparation across all engineering branches.</p>
+        <div class="resource-meta"><span>📅 12–16 weeks</span><span>🎓 Certificate</span></div>
+        <a href="https://swayam.gov.in" target="_blank" class="resource-link">Visit Platform →</a>
+      </div>
+      <div class="resource-card reveal">
+        <div class="resource-platform"><span class="platform-name">National Digital Library</span><span class="free-badge">FREE</span></div>
+        <h4>UPSC Prep — Polity, History & Economy</h4>
+        <p>India's largest digital repository with NCERT books, previous papers, and reference texts.</p>
+        <div class="resource-meta"><span>📅 Self-paced</span><span>🎓 No cert</span></div>
+        <a href="https://ndl.iitkgp.ac.in" target="_blank" class="resource-link">Visit Platform →</a>
+      </div>
+      <div class="resource-card reveal">
+        <div class="resource-platform"><span class="platform-name">Testbook</span><span class="paid-badge">PAID</span></div>
+        <h4>SSC CGL / CHSL Full Preparation</h4>
+        <p>Mock tests, live classes, and detailed analytics for all major SSC exams — India's top test platform.</p>
+        <div class="resource-meta"><span>📅 6–12 months</span><span>🎓 Certificate</span></div>
+        <a href="https://testbook.com" target="_blank" class="resource-link">Visit Platform →</a>
+      </div>
+      <div class="resource-card reveal">
+        <div class="resource-platform"><span class="platform-name">Coursera (Audit)</span><span class="free-badge">FREE</span></div>
+        <h4>Google Data Analytics Certificate</h4>
+        <p>Industry-recognized certification in data analytics by Google — fully auditable at no cost.</p>
+        <div class="resource-meta"><span>📅 6 months</span><span>🎓 Certificate</span></div>
+        <a href="https://coursera.org" target="_blank" class="resource-link">Visit Platform →</a>
+      </div>
+      <div class="resource-card reveal">
+        <div class="resource-platform"><span class="platform-name">Skill India Portal</span><span class="free-badge">FREE/SUBSIDY</span></div>
+        <h4>PM Kaushal Vikas Yojana (PMKVY)</h4>
+        <p>Government-subsidized vocational and skill training with placement support across 300+ sectors.</p>
+        <div class="resource-meta"><span>📅 3–6 months</span><span>🎓 Govt Certificate</span></div>
+        <a href="https://skillindia.gov.in" target="_blank" class="resource-link">Visit Platform →</a>
+      </div>
+      <div class="resource-card reveal">
+        <div class="resource-platform"><span class="platform-name">Unacademy</span><span class="paid-badge">PAID</span></div>
+        <h4>IBPS / SBI Bank PO Preparation</h4>
+        <p>India's largest live learning platform with top educators for banking, SSC, and state PSC exams.</p>
+        <div class="resource-meta"><span>📅 4–8 months</span><span>🎓 Certificate</span></div>
+        <a href="https://unacademy.com" target="_blank" class="resource-link">Visit Platform →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section" id="search">
+  <div class="section-inner">
+    <div class="section-tag">Smart Search</div>
+    <h2 class="section-title" style="color:#fff">Find the Right Career<br>for <em style="font-style:italic;color:rgba(255,255,255,0.85)">You</em></h2>
+    <p class="section-sub">Search by job name, exam, qualification, salary, or state.</p>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span style="color:rgba(255,255,255,0.6)">🔍</span>
+        <input type="text" placeholder="e.g. 'Government jobs after 12th in UP' or 'IT jobs ₹10L+'" id="searchInput"/>
+      </div>
+      <button class="search-submit" onclick="handleSearch()">Search</button>
+    </div>
+    <div class="filter-chips">
+      <span class="filter-chip active">All</span>
+      <span class="filter-chip">Government</span>
+      <span class="filter-chip">Private</span>
+      <span class="filter-chip">Defence</span>
+      <span class="filter-chip">After 12th</span>
+      <span class="filter-chip">After Graduation</span>
+      <span class="filter-chip">₹5–10L</span>
+      <span class="filter-chip">₹10–25L</span>
+      <span class="filter-chip">Work from Home</span>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section class="updates-section" id="updates">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Latest Updates</div>
+      <h2 class="section-title">Stay Ahead of<br>Every Notification</h2>
+    </div>
+    <div class="updates-grid reveal">
+      <div class="update-card">
+        <div class="update-card-header">
+          <h3>Recent Recruitments</h3>
+          <div class="live-dot">LIVE</div>
+        </div>
+        <div class="update-item">
+          <div class="update-icon" style="background:rgba(91,62,245,0.1)">🏛️</div>
+          <div>
+            <h4>UPSC Civil Services 2025 — Prelims Notification Out</h4>
+            <p>Total 1056 vacancies across IAS, IPS, IFS, and allied services.</p>
+            <div class="date">Posted: 2 days ago · Source: UPSC.gov.in</div>
+          </div>
+        </div>
+        <div class="update-item">
+          <div class="update-icon" style="background:rgba(255,107,43,0.1)">🏦</div>
+          <div>
+            <h4>SBI PO 2025 — Application Open (2000 Posts)</h4>
+            <p>Probationary Officer recruitment for Graduates. Last date: 15 June 2025.</p>
+            <div class="date">Posted: 5 days ago · Source: SBI.co.in</div>
+          </div>
+        </div>
+        <div class="update-item">
+          <div class="update-icon" style="background:rgba(0,201,167,0.1)">⚔️</div>
+          <div>
+            <h4>Indian Army Agniveer Recruitment 2025</h4>
+            <p>Rally schedule released. Eligible: 10th/12th pass, Age 17.5–23 years.</p>
+            <div class="date">Posted: 1 week ago · Source: joinindianarmy.nic.in</div>
+          </div>
+        </div>
+        <div class="update-item">
+          <div class="update-icon" style="background:rgba(245,166,35,0.1)">🚂</div>
+          <div>
+            <h4>RRB Group D 2025 — 32,000 Vacancies</h4>
+            <p>Apply online. Qualification: 10th pass + ITI / 12th. Age: 18–36.</p>
+            <div class="date">Posted: 2 weeks ago · Source: indianrailways.gov.in</div>
+          </div>
+        </div>
+      </div>
+      <div class="exam-calendar">
+        <div class="update-card-header">
+          <h3>Exam Calendar 2025</h3>
+        </div>
+        <div class="exam-item">
+          <div class="exam-date"><div class="day">16</div><div class="month">Jun</div></div>
+          <div><div class="exam-name">UPSC Prelims</div><div class="exam-org">Union Public Service Commission</div></div>
+        </div>
+        <div class="exam-item">
+          <div class="exam-date"><div class="day">22</div><div class="month">Jun</div></div>
+          <div><div class="exam-name">SSC CGL Tier 1</div><div class="exam-org">Staff Selection Commission</div></div>
+        </div>
+        <div class="exam-item">
+          <div class="exam-date"><div class="day">12</div><div class="month">Jul</div></div>
+          <div><div class="exam-name">IBPS PO Pre</div><div class="exam-org">Institute of Banking Personnel</div></div>
+        </div>
+        <div class="exam-item">
+          <div class="exam-date"><div class="day">20</div><div class="month">Jul</div></div>
+          <div><div class="exam-name">GATE 2026 (Form)</div><div class="exam-org">IIT Roorkee</div></div>
+        </div>
+        <div class="exam-item">
+          <div class="exam-date"><div class="day">03</div><div class="month">Aug</div></div>
+          <div><div class="exam-name">NDA II Written</div><div class="exam-org">Union Public Service Commission</div></div>
+        </div>
+        <div class="exam-item">
+          <div class="exam-date"><div class="day">14</div><div class="month">Sep</div></div>
+          <div><div class="exam-name">RBI Grade B Phase I</div><div class="exam-org">Reserve Bank of India</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision-section">
+  <div class="section-tag">Our Mission</div>
+  <p class="vision-quote">
+    "This platform is built for <strong>every Indian</strong> — the student in a village who dreams big, the graduate confused about choices, and the professional seeking growth. <strong>Knowledge is power</strong>, and every citizen deserves it — free, fast, and complete."
+  </p>
+  <div class="hero-btns" style="justify-content:center;margin-top:32px">
+    <a href="#sectors" class="btn-primary">Start Exploring →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>🇮🇳 CareerPath India</h3>
+        <p>India's most comprehensive career intelligence platform. Free for every citizen, forever.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sectors</h4>
+        <ul>
+          <li><a href="#">Government Jobs</a></li>
+          <li><a href="#">Private Sector</a></li>
+          <li><a href="#">Defence</a></li>
+          <li><a href="#">PSU / CPSE</a></li>
+          <li><a href="#">Cooperative</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="#">Job Comparison</a></li>
+          <li><a href="#">Salary Calculator</a></li>
+          <li><a href="#">Career Roadmaps</a></li>
+          <li><a href="#">Exam Calendar</a></li>
+          <li><a href="#">Skill Assessment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Free Courses</a></li>
+          <li><a href="#">SWAYAM / NPTEL</a></li>
+          <li><a href="#">Previous Papers</a></li>
+          <li><a href="#">Community Forum</a></li>
+          <li><a href="#">Expert Counselling</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-flag">🇮🇳 Made with pride in India</div>
+      <div>© 2025 CareerPath India · Free for all citizens · Data sourced from official Govt portals</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Roadmap data
+const roadmaps = {
+  ias: [
+    { time: "Class 10–12", title: "Foundation Years", desc: "Study NCERT books thoroughly. Choose Humanities or any stream in Class 11-12. Start reading The Hindu newspaper daily." },
+    { time: "Class 12–Graduation", title: "Choose Your Degree", desc: "Any Bachelor's degree qualifies for UPSC. History, Political Science, Geography, or Public Admin are popular choices." },
+    { time: "Final Year + 1 yr", title: "Start UPSC Preparation", desc: "Begin structured preparation. Cover NCERT 6–12 for all subjects. Start standard books: Laxmikanth, Spectrum, etc." },
+    { time: "Year 2–3 of Prep", title: "Prelims → Mains", desc: "Appear for UPSC Prelims (MCQ). Clear 100-mark cutoff to qualify for Mains — 9 papers, written descriptive." },
+    { time: "Post Mains", title: "Personality Test (Interview)", desc: "Final stage: 275-mark interview before a board. Tests personality, judgement, and awareness." },
+    { time: "After Selection", title: "LBSNAA Training", desc: "Selected IAS officers undergo 2-year training at Lal Bahadur Shastri National Academy of Administration, Mussoorie." },
+  ],
+  it: [
+    { time: "Class 11–12", title: "Choose PCM / Computer Science", desc: "Focus on Mathematics and Computer Science. Start coding early — Python, C++ basics via free resources." },
+    { time: "Class 12 → JEE / CUET", title: "Engineering Entrance Exams", desc: "Aim for JEE Main/Advanced for IITs/NITs, or CUET for central universities. Private colleges also have direct admissions." },
+    { time: "B.Tech / BCA (4 yrs)", title: "Undergraduate Degree", desc: "Core CS subjects: DSA, DBMS, OS, CN. Build projects, contribute to open-source, pursue internships from Year 2." },
+    { time: "Year 3–4", title: "Internships & Placement Prep", desc: "Crack coding interviews via LeetCode, HackerRank. Target product companies via campus or off-campus drives." },
+    { time: "First Job (0–2 yrs)", title: "Entry Level Engineer", desc: "₹3.5–8 LPA starting. Focus on learning the codebase, system design basics, and team collaboration." },
+    { time: "3–5 Yrs Experience", title: "Senior/Lead Engineer", desc: "₹15–35 LPA range. Specialize in cloud, AI/ML, full-stack, or DevOps. Consider MBA, MS, or startup path." },
+  ],
+  doctor: [
+    { time: "Class 11–12", title: "PCB Stream — NEET Prep", desc: "Physics, Chemistry, Biology are mandatory. NEET is the sole entrance exam for all medical colleges in India." },
+    { time: "Class 12 Result", title: "NEET UG Exam", desc: "720-mark exam. Govt college cutoff starts at ~550+. Private colleges accept lower scores. Attempt multiple times if needed." },
+    { time: "MBBS (5.5 yrs)", title: "Medical Degree", desc: "4.5 years academic + 1 year mandatory rotating internship in a government hospital." },
+    { time: "Post MBBS", title: "NEET PG / Direct Practice", desc: "Either start practicing as a general physician or appear for NEET-PG to specialize (MD/MS — 3 years more)." },
+    { time: "Specialization", title: "MD/MS/DM/MCh", desc: "Super-specialization options: Cardiology, Neurology, Surgery. Fellowship programs and research opportunities." },
+  ],
+  army: [
+    { time: "Class 10–12", title: "Physical & Academic Foundation", desc: "Maintain high fitness: running, push-ups, pull-ups. PCM in 12th opens NDA route. Any stream allows CDS after graduation." },
+    { time: "Class 12 → NDA", title: "NDA Entrance Exam (UPSC)", desc: "Appear at 17.5 years for NDA. Written test + SSB Interview. 3-year training at National Defence Academy, Pune." },
+    { time: "NDA Training", title: "3-Year Academy Training", desc: "Joint training for Army, Navy, Air Force cadets. BSc degree from JNU awarded upon completion." },
+    { time: "Commissioning", title: "Lieutenant Rank", desc: "Commissioned as Second Lieutenant in the Indian Army. Starting pay ~₹56,100 + Military Service Pay + Allowances." },
+    { time: "Service (5–20+ yrs)", title: "Career Progression", desc: "Lt → Capt → Major → Lt Col → Col → Brigadier → Major General → Lt General → General (COAS)." },
+  ],
+  bank: [
+    { time: "Class 12 → Graduation", title: "Any Bachelor's Degree", desc: "Any graduate (BA/BCom/BSc/BTech) can apply. Commerce or Economics background is an advantage." },
+    { time: "Graduation + Prep (6–12 mo)", title: "IBPS / SBI Exam Prep", desc: "Prepare: Quantitative Aptitude, Reasoning, English, Banking Awareness. Use Testbook, Adda247, Unacademy." },
+    { time: "IBPS PO / SBI PO Exam", title: "Prelims → Mains → Interview", desc: "3-stage selection: 100-mark Prelims → Mains (200 marks) → Group Exercise + Interview (20 marks each)." },
+    { time: "On Selection", title: "Probationary Officer Training", desc: "1-year probation at bank training institute. Learn banking operations, compliance, credit, and customer service." },
+    { time: "After Confirmation", title: "Junior Management Grade I", desc: "Starting ~₹36,000/mo in-hand + DA + HRA. Annual increments + promotion to Manager in 3–5 years." },
+  ],
+};
+
+function showRoadmap(key, btn) {
+  document.querySelectorAll('.roadmap-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const steps = roadmaps[key];
+  const tl = document.getElementById('roadmapTimeline');
+  tl.innerHTML = steps.map(s => `
+    <div class="roadmap-step">
+      <div class="roadmap-step-inner">
+        <span class="time-badge">📅 ${s.time}</span>
+        <h4>${s.title}</h4>
+        <p>${s.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+showRoadmap('ias', document.querySelector('.roadmap-tab'));
+
+// Filter chips
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Search handler
+function handleSearch() {
+  const q = document.getElementById('searchInput').value;
+  if(q) {
+    document.getElementById('sectors').scrollIntoView({behavior:'smooth'});
+  }
+}
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') handleSearch();
+});
+
+// Comparison (static demo)
+function runComparison() {
+  // Visual feedback
+  const btn = document.querySelector('.compare-btn');
+  btn.textContent = '✓ Updated!';
+  setTimeout(() => { btn.textContent = '⚖️ Compare Now'; }, 1500);
+}
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
